@@ -103,6 +103,31 @@
             display: block;
         }
     </style>
+
+    <!-- FIREBASE INICIALIZACE Z OBRÁZKU -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-analytics.js";
+
+        // Firebase konfigurace z obrázku (mamka-stranky)
+        const firebaseConfig = {
+            apiKey: "AIzaSyAPwO6mUe1tCKza3kd_22U7NNe_dtFlvjo",
+            authDomain: "mamka-stranky.firebaseapp.com",
+            projectId: "mamka-stranky",
+            storageBucket: "mamka-stranky.firebasestorage.app",
+            messagingSenderId: "479900405237",
+            appId: "1:479900405237:web:3ab26b20824ac8cfb4a4bc",
+            measurementId: "G-3C4J2D50FV"
+        };
+
+        // Inicializace Firebase & Analytics
+        const app = initializeApp(firebaseConfig);
+        const analytics = getAnalytics(app);
+
+        // Zpřístupnění pro případné další skripty
+        window.firebaseApp = app;
+        window.firebaseAnalytics = analytics;
+    </script>
 </head>
 <body class="bg-velvet-950 text-gray-200 font-sans selection:bg-red-900 selection:text-white overflow-x-hidden rose-overlay">
 
